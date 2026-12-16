@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алгебра 10 клас</title>
+    <style>
+        :root {
+            --blue: #0d6efd;   /* Коефіцієнти, спільний множник */
+            --orange: #fd7e14; /* Середній член (bx) */
+            --red: #dc3545;    /* Помилки, мінуси, небезпека */
+            --green: #198754;  /* Правильні відповіді, дужки */
+            --bg: #f8f9fa;
+            --text: #212529;
+            --border: #dee2e6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 10px 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--blue);
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+        nav a:hover { background: #e9ecef; }
+
+        /* Layout */
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        h1, h2, h3 { color: #343a40; }
+        h2 { border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-top: 0; }
+
+        /* Text Colors */
+        .c-blue { color: var(--blue); font-weight: bold; }
+        .c-orange { color: var(--orange); font-weight: bold; }
+        .c-red { color: var(--red); font-weight: bold; }
+        .c-green { color: var(--green); font-weight: bold; }
+
+        /* Math formatting */
+        .math {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.2em;
+            background: #f1f3f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+        .math-block {
+            display: block;
+            text-align: center;
+            font-size: 1.4em;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        /* Visual Money Elements */
+        .money-card {
+            background: #f8f9fa;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .money-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin: 10px 0;
+            font-size: 1.05em;
+        }
+        .bill {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 58px;
+            padding: 5px 10px;
+            background: #d1e7dd;
+            border: 2px solid var(--green);
+            border-radius: 5px;
+            color: #0f5132;
+            font-weight: bold;
+            line-height: 1.1;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+        }
+        .bill span { font-size: 0.72em; font-weight: normal; }
+        .coin {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: #fff3cd;
+            border: 2px solid #d39e00;
+            border-radius: 50%;
+            color: #664d03;
+            font-weight: bold;
+            font-size: 0.9em;
+            line-height: 1.05;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+        }
+        .coin span { font-size: 0.68em; font-weight: normal; }
+        .mystery-x {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 52px;
+            padding: 5px 10px;
+            background: #cfe2ff;
+            border: 2px dashed var(--blue);
+            border-radius: 6px;
+            color: #084298;
+            font-weight: bold;
+            line-height: 1.1;
+        }
+        .mystery-x span { font-size: 0.7em; font-weight: normal; }
+        .money-bag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border: 2px dashed var(--orange);
+            border-radius: 10px;
+            background: #fff8f1;
+        }
+        .op-sign {
+            font-weight: bold;
+            font-size: 1.25em;
+            padding: 0 2px;
+        }
+
+        /* Visual Comparison for x vs x^2 */
+        .visual-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .visual-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        .shape-x {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 55px;
+            height: 16px;
+            background: #cfe2ff;
+            border: 2px solid var(--blue);
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            color: var(--blue);
+        }
+        .shape-x2 {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: #ffe5d0;
+            border: 2px solid var(--orange);
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: bold;
+            color: var(--orange);
+        }
+
+        /* Clean Step List (Section 7) */
+        .breakdown-box {
+            background: #f8f9fa;
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--blue);
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin: 15px 0;
+        }
+        .breakdown-step {
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+        .breakdown-step:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            background: #343a40;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: bold;
+            font-family: monospace;
+            margin: 0 4px;
+        }
+
+        /* Interactive Steps */
+        .step-container {
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            background: #fafafa;
+        }
+        .step {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--border);
+            display: none; /* Hidden by default, except first */
+        }
+        .step:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .step.active { display: block; animation: fadeIn 0.5s; }
+        .controls { display: flex; gap: 10px; margin-top: 15px; }
+        button {
+            background: var(--blue); color: white; border: none;
+            padding: 10px 15px; border-radius: 5px; cursor: pointer;
+            font-size: 0.9em; font-weight: bold; transition: 0.2s;
+        }
+        button:hover { background: #0b5ed7; }
+        button.btn-all { background: #6c757d; }
+        button.btn-all:hover { background: #5c636a; }
+
+        /* Mistake Box */
+        .mistake-box {
+            border: 2px solid var(--red);
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .mistake-header {
+            background: #f8d7da;
+            color: #842029;
+            padding: 12px 15px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mistake-header:hover { background: #f1b0b7; }
+        .mistake-content {
+            padding: 15px;
+            background: white;
+            display: none;
+        }
+        .mistake-content.active { display: block; animation: fadeIn 0.3s; }
+
+        /* Formula Toggle Widget */
+        .toggle-widget {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px solid var(--blue);
+            border-radius: 8px;
+            background: #e7f1ff;
+        }
+        .toggle-btns { margin-bottom: 15px; }
+        .formula-view { display: none; font-size: 1.3em; }
+        .formula-view.active { display: block; animation: fadeIn 0.3s; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        /* Geometric Diagram Box (Section 10) */
+        .diagram-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        .diagram-box svg {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#sec1">1. Основи</a>
+    <a href="#sec2">2. Розкриття дужок</a>
+    <a href="#sec3">3. Спільний множник</a>
+    <a href="#sec4">4. Формули</a>
+    <a href="#sec5">5. Прості тричлени</a>
+    <a href="#sec6">6. Складні тричлени</a>
+    <a href="#sec7">7. Один метод</a>
+    <a href="#sec8">8. Стратегія</a>
+    <a href="#sec9">9. Рівняння</a>
+    <a href="#sec10">10. Текстові задачі</a>
+</nav>
+
+<div class="container">
+
+    <!-- SECTION 1 -->
+    <section id="sec1">
+        <h2>Розділ 1: Рівняння проти Виразів (Базові принципи)</h2>
+
+        <h3>Що можна і чого не можна робити зі знаком <span class="math">=</span> (Приклад із грошима)</h3>
+        <p>Знак <span class="math">=</span> означає, що <strong>зліва і справа лежить абсолютно однакова сума грошей</strong>. Тут є два головних правила:</p>
+
+        <div class="money-card">
+            <p><strong>1. Перестановка та спрощення (<span class="badge">Simplify</span>, <span class="badge">Expand</span>, <span class="badge">Factor</span>) — змінюється вигляд, НЕ сума:</strong></p>
+            <p>Якщо ти перекладеш купюри й монети зліва в іншому порядку або обміняєш дві монети по 50 коп на 1 грн, загальна сума <strong>не зміниться</strong> — тому праворуч нічого чіпати не треба:</p>
+            <div class="money-row">
+                <div class="bill">5<span>грн</span></div>
+                <span class="op-sign">+</span>
+                <div class="coin">50<span>коп</span></div>
+                <span class="op-sign">+</span>
+                <div class="coin">50<span>коп</span></div>
+                <span class="op-sign">=</span>
+                <div class="bill">6<span>грн</span></div>
+            </div>
+            <div class="money-row">
+                <div class="bill">5<span>грн</span></div>
+                <span class="op-sign">+</span>
+                <div class="bill">1<span>грн</span></div>
+                <span class="op-sign">=</span>
+                <div class="bill">6<span>грн</span></div>
+                <span><em>(Сума зліва все ще 6 грн!)</em></span>
+            </div>
+            <hr>
+            <p><strong>Як виглядає <span class="badge">Factor</span> у грошах і з <span class="math">x</span>?</strong> Ти просто розкладаєш ту саму суму в <strong>однакові мішечки</strong>. Кількість грошей не змінюється:</p>
+            <div class="money-row">
+                <div class="bill">4<span>грн</span></div>
+                <span class="op-sign">+</span>
+                <div class="bill">6<span>грн</span></div>
+                <span class="op-sign">=</span>
+                <span class="c-blue" style="font-size:1.3em;">2 ·</span>
+                <div class="money-bag">
+                    <div class="bill">2<span>грн</span></div>
+                    <span class="op-sign">+</span>
+                    <div class="bill">3<span>грн</span></div>
+                </div>
+                <span>➔ <span class="math">4 + 6 = <span class="c-blue">2</span>(2 + 3)</span> <em>(І там, і там 10 грн!)</em></span>
+            </div>
+            <div class="money-row">
+                <span class="math">2x + 6</span>
+                <span class="op-sign">=</span>
+                <span class="c-blue" style="font-size:1.3em;">2 ·</span>
+                <div class="money-bag">
+                    <div class="mystery-x">x<span>грн</span></div>
+                    <span class="op-sign">+</span>
+                    <div class="bill">3<span>грн</span></div>
+                </div>
+                <span>➔ <span class="math"><span class="c-blue">2</span>(x + 3)</span> <em>(Два однакових мішечки, сума та сама!)</em></span>
+            </div>
+        </div>
+
+        <div class="money-card" style="border-color: var(--blue);">
+            <p><strong>2. А можна «просто прибрати» щось з однієї сторони? НІ!</strong></p>
+            <p>Уяви рівняння з невідомою купюрою <span class="math">x</span>:<br> <span class="math">x + 2 = 5</span></p>
+            <div class="money-row">
+                <div class="mystery-x">x<span>грн</span></div>
+                <span class="op-sign">+</span>
+                <div class="bill">2<span>грн</span></div>
+                <span class="op-sign">=</span>
+                <div class="bill">5<span>грн</span></div>
+            </div>
+            <p><span class="c-red">❌ Неправильно ("просто прибрати 2 грн зліва"):</span> Якщо ти просто викинеш <span class="math">2 грн</span> зліва, але не забереш їх справа, вийде <span class="math c-red">x = 5 грн</span>. Перевіримо: <span class="math">5 + 2 = 7 ≠ 5</span>. Рівність зламалася!</p>
+            <p><span class="c-green">✅ Правильно (забираємо однаково з ОБОХ сторін):</span> Забираємо <span class="math">2 грн</span> і зліва, і справа:</p>
+            <div class="money-row">
+                <div class="mystery-x">x<span>грн</span></div>
+                <span class="op-sign">=</span>
+                <div class="bill">5<span>грн</span></div>
+                <span class="op-sign c-red">-</span>
+                <div class="bill">2<span>грн</span></div>
+                <span class="op-sign">=</span>
+                <div class="bill">3<span>грн</span></div>
+                <span>➔ <span class="math c-green">x = 3</span></span>
+            </div>
+        </div>
+
+        <h3>Порядок дій та Дужки (Це критично!)(Я не кажу, що ти цього не знаєш)</h3>
+        <ul>
+            <li><strong>Чисте додавання:</strong> Порядок не важливий. <span class="math">2 + 3 = 3 + 2</span>.</li>
+            <li><strong>Віднімання:</strong> Порядок ВАЖЛИВИЙ, АЛЕ ти можеш міняти числа місцями, якщо "приклеїш" <span class="c-red">мінус</span> до числа праворуч від нього: <span class="math">5 <span class="c-red">-</span> 3 = 5 + (<span class="c-red">-</span>3) = <span class="c-red">-</span>3 + 5</span>.</li>
+            <li><strong>Множення та Ділення:</strong> У чистому множенні дужки не важливі: <span class="math">(2 · 3) · 4 = 2 · (3 · 4)</span>. У діленні порядок важливий.</li>
+            <li><strong>Змішування:</strong> Якщо змішати <span class="math">+ / -</span> з <span class="math">× / ÷</span>, дужки вирішують усе! Порівняй: <span class="math">2 + 3 × 4 = 14</span>, але <span class="math">(2 + 3) × 4 = 20</span>.</li>
+        </ul>
+
+        <h3>Міні-правило: Подібні доданки проти Множення</h3>
+        <p>Додавати можна лише об'єкти з <strong>однаковими характеристиками</strong> (однаковий степінь). Уяви, що <span class="math">x</span> — це просто відрізок (довжина), а <span class="math">x<sup>2</sup></span> — це квадрат (площа). Множення створює нову форму (<span class="math">x · x = x<sup>2</sup></span>), а додавання просто рахує кількість однакових фігур:</p>
+
+        <div class="visual-grid">
+            <div class="visual-row">
+                <span class="shape-x">x</span> <strong>+</strong> <span class="shape-x">x</span> <span class="shape-x">x</span> <strong>=</strong> <span class="math c-green">3x</span>
+                <span>(Можна додати: обидва — відрізки <span class="math">x + 2x = 3x</span>)</span>
+            </div>
+            <div class="visual-row">
+                <span class="shape-x2">x<sup>2</sup></span> <strong>+</strong> <span class="shape-x2">x<sup>2</sup></span> <strong>=</strong> <span class="math c-green">2x<sup>2</sup></span>
+                <span>(Можна додати: обидва — квадрати <span class="math">x<sup>2</sup> + x<sup>2</sup> = 2x<sup>2</sup></span>)</span>
+            </div>
+            <div class="visual-row" style="border-color: var(--red); background: #fff5f5;">
+                <span class="shape-x">x</span> <strong>+</strong> <span class="shape-x2">x<sup>2</sup></span> <strong>=</strong> <span class="math c-red">НЕ СКЛАДАЄТЬСЯ!</span>
+                <span>(Різні фігури! Довжину не можна додати до площі — залишаємо просто <span class="math">x + x<sup>2</sup></span>)</span>
+            </div>
+        </div>
+        <p> Це стосується не лише X; це застосовується до будь-якої операції, що включає дужки, корені, степені... (глянь pозділ 6 kрок 5)</p>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="sec2">
+        <h2>Розділ 2: Розкриття дужок та Спрощення</h2>
+        <p>Завдання <span class="badge">Expand</span> означає "розкрити дужки" (перетворити множення на додавання/віднімання). Завдання <span class="badge">Simplify</span> означає "спростити" (звести подібні доданки).</p>
+
+        <h3>Множення на дужку (Розподільний закон)</h3>
+        <p>Число перед дужкою множиться на <strong>КОЖЕН</strong> елемент всередині.</p>
+        <div class="math-block">
+            <span class="c-blue">2</span>(x + 3) = <span class="c-blue">2</span>·x + <span class="c-blue">2</span>·3 = <span class="c-green">2x + 6</span>
+        </div>
+
+        <h3>Множення двох дужок</h3>
+        <p>Кожен елемент першої дужки множиться на кожен елемент другої дужки.</p>
+
+        <div class="step-container">
+            <div class="step active">
+                <strong>Завдання:</strong> <span class="badge">Expand & Simplify</span> <span class="math">(x + <span class="c-blue">2</span>)(x + <span class="c-blue">3</span>)</span>
+            </div>
+            <div class="step">
+                <strong>Крок 1:</strong> Множимо <i>x</i> з першої дужки на другу дужку:<br>
+                <span class="math">x·x + x·<span class="c-blue">3</span> = x<sup>2</sup> + 3x</span>
+            </div>
+            <div class="step">
+                <strong>Крок 2:</strong> Множимо <span class="c-blue">2</span> на другу дужку:<br>
+                <span class="math"><span class="c-blue">2</span>·x + <span class="c-blue">2</span>·<span class="c-blue">3</span> = 2x + 6</span>
+            </div>
+            <div class="step">
+                <strong>Крок 3:</strong> Записуємо все разом:<br>
+                <span class="math">x<sup>2</sup> + <span class="c-orange">3x + 2x</span> + 6</span>
+            </div>
+            <div class="step">
+                <strong>Крок 4 (Simplify):</strong> Зводимо подібні доданки (помаранчеві):<br>
+                <span class="math c-green">x<sup>2</sup> + 5x + 6</span>
+            </div>
+            <div class="controls">
+                <button class="btn-next" onclick="showNextStep(this)">Показати наступний крок</button>
+                <button class="btn-all" onclick="showAllSteps(this)">Показати все</button>
+            </div>
+        </div>
+
+        <div class="mistake-box">
+            <div class="mistake-header" onclick="toggleMistake(this)">
+                ⚠️ Типова помилка! Що піде не так? (Натисни, щоб відкрити) <span>▼</span>
+            </div>
+            <div class="mistake-content">
+                <p><strong>Помилка 1:</strong> Забути помножити другий елемент у дужках.</p>
+                <p>Неправильно: <span class="math"><span class="c-blue">3</span>(x + 4) = 3x + <span class="c-red">4</span></span> (Забула 3·4).</p>
+                <hr>
+                <p><strong>Помилка 2:</strong> Втрата мінуса перед дужкою.</p>
+                <p>Вираз <span class="math"><span class="c-red">-</span>(x - 3)</span> означає множення на <span class="c-red">-1</span>. Він змінює знаки <strong>ВСІХ</strong> елементів.</p>
+                <p>Неправильно: <span class="math"><span class="c-red">-</span>(x - 3) = -x <span class="c-red">-</span> 3</span></p>
+                <p>Правильно: <span class="math"><span class="c-red">-</span>(x - 3) = -x <span class="c-green">+</span> 3</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec3">
+        <h2>Розділ 3: Винесення спільного множника</h2>
+        <p>Завдання <span class="badge">Factor</span> (Розкласти на множники) — це дія, <strong>повністю протилежна</strong> до множення числа на дужку (<span class="badge">Expand</span>). Коли ти множиш число на дужку, ти помножуєш кожен елемент усередині. А коли ти робиш <span class="badge">Factor</span>, ти робиш навпаки: знаходиш <strong>найбільше спільне</strong> (число та/або змінну), на яке ділиться <strong>кожен окремий елемент</strong> виразу, і виносиш це спільне за дужки. Якщо ти потім помножиш цей множник назад на дужку, ти повинна отримати точно такий самий початковий вираз.</p>
+
+        <h3><span class="badge">Common Factor / GCF</span> (Найбільший спільний множник)</h3>
+        <p>Знайди найбільше число (та змінну), на яке ділиться <strong>кожен</strong> елемент.</p>
+
+        <div class="step-container">
+            <div class="step active">
+                <strong>Завдання:</strong> <span class="badge">Factor</span> <span class="math">6x<sup>2</sup> + 9x</span>
+            </div>
+            <div class="step">
+                <strong>Крок 1:</strong> Числа 6 і 9 діляться на <span class="c-blue">3</span>. Обидва мають мінімум один <i>x</i>. Отже, спільний множник: <span class="c-blue">3x</span>.
+            </div>
+            <div class="step">
+                <strong>Крок 2:</strong> Ділимо кожен елемент на <span class="c-blue">3x</span>, щоб дізнатися, що залишиться в дужках:<br>
+                <span class="math">6x<sup>2</sup> ÷ <span class="c-blue">3x</span> = 2x</span><br>
+                <span class="math">9x ÷ <span class="c-blue">3x</span> = 3</span>
+            </div>
+            <div class="step">
+                <strong>Крок 3:</strong> Записуємо множник ПЕРЕД дужками:<br>
+                <span class="math c-green"><span class="c-blue">3x</span>(2x + 3)</span>
+            </div>
+            <div class="controls">
+                <button class="btn-next" onclick="showNextStep(this)">Показати наступний крок</button>
+                <button class="btn-all" onclick="showAllSteps(this)">Показати все</button>
+            </div>
+        </div>
+
+        <h3>Винесення <span class="c-red">-1</span></h3>
+        <p>Пам'ятай, що <span class="math">-x = (<span class="c-red">-1</span>)x</span>. Ти можеш винести мінус за дужки, щоб змінити всі знаки всередині. Це дуже корисний трюк!</p>
+        <div class="math-block">
+            <span class="math"><span class="c-red">-</span>x + 5 = <span class="c-red">-</span>(x <span class="c-red">-</span> 5)</span><br>
+            <span class="math"><span class="c-red">-</span>2x - 6 = <span class="c-red">-2</span>(x <span class="c-green">+</span> 3)</span>
+        </div>
+
+        <div class="mistake-box">
+            <div class="mistake-header" onclick="toggleMistake(this)">
+                ⚠️ Типова помилка! Що піде не так? <span>▼</span>
+            </div>
+            <div class="mistake-content">
+                <p><strong>Помилка:</strong> Викидання спільного множника у смітник!</p>
+                <p>Деякі учні ділять вираз на спільний множник і просто "забувають" його написати.</p>
+                <p>Неправильно: <span class="math">4x + 8 = <span class="c-red">x + 2</span></span> (Ти змінила значення! 12 не дорівнює 3).</p>
+                <p>Правильно: <span class="math">4x + 8 = <span class="c-blue">4</span>(x + 2)</span> (Множник завжди залишається попереду).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="sec4">
+        <h2>Розділ 4: Три спеціальні формули</h2>
+        <p>Ці формули працюють в обидва боки. Використовуй перемикач нижче, щоб побачити, як <span class="badge">Expand</span> перетворює формулу на вираз, а <span class="badge">Factor</span> збирає її назад.</p>
+
+        <div class="toggle-widget">
+            <div class="toggle-btns">
+                <button onclick="setFormulaMode('expand')" id="btn-expand" style="background: #0b5ed7;">Показати [Expand] →</button>
+                <button onclick="setFormulaMode('factor')" id="btn-factor" style="background: #6c757d;">← Показати [Factor]</button>
+            </div>
+
+            <div id="view-expand" class="formula-view active">
+                <p><strong>1. Квадрат суми:</strong><br> <span class="math">(<span class="c-blue">a</span> + <span class="c-orange">b</span>)<sup>2</sup> &nbsp; ➔ &nbsp; <span class="c-blue">a</span><sup>2</sup> + 2<span class="c-blue">a</span><span class="c-orange">b</span> + <span class="c-orange">b</span><sup>2</sup></span></p>
+                <p><strong>2. Квадрат різниці:</strong><br> <span class="math">(<span class="c-blue">a</span> <span class="c-red">-</span> <span class="c-orange">b</span>)<sup>2</sup> &nbsp; ➔ &nbsp; <span class="c-blue">a</span><sup>2</sup> <span class="c-red">-</span> 2<span class="c-blue">a</span><span class="c-orange">b</span> + <span class="c-orange">b</span><sup>2</sup></span></p>
+                <p><strong>3. <span class="badge">Difference of Squares</span> (Різниця квадратів):</strong><br> <span class="math">(<span class="c-blue">a</span> <span class="c-red">-</span> <span class="c-orange">b</span>)(<span class="c-blue">a</span> + <span class="c-orange">b</span>) &nbsp; ➔ &nbsp; <span class="c-blue">a</span><sup>2</sup> <span class="c-red">-</span> <span class="c-orange">b</span><sup>2</sup></span></p>
+            </div>
+
+            <div id="view-factor" class="formula-view">
+                <p><strong>1. Квадрат суми:</strong><br> <span class="math"><span class="c-blue">a</span><sup>2</sup> + 2<span class="c-blue">a</span><span class="c-orange">b</span> + <span class="c-orange">b</span><sup>2</sup> &nbsp; ➔ &nbsp; (<span class="c-blue">a</span> + <span class="c-orange">b</span>)<sup>2</sup></span></p>
+                <p><strong>2. Квадрат різниці:</strong><br> <span class="math"><span class="c-blue">a</span><sup>2</sup> <span class="c-red">-</span> 2<span class="c-blue">a</span><span class="c-orange">b</span> + <span class="c-orange">b</span><sup>2</sup> &nbsp; ➔ &nbsp; (<span class="c-blue">a</span> <span class="c-red">-</span> <span class="c-orange">b</span>)<sup>2</sup></span></p>
+                <p><strong>3. <span class="badge">Difference of Squares</span> (Різниця квадратів):</strong><br> <span class="math"><span class="c-blue">a</span><sup>2</sup> <span class="c-red">-</span> <span class="c-orange">b</span><sup>2</sup> &nbsp; ➔ &nbsp; (<span class="c-blue">a</span> <span class="c-red">-</span> <span class="c-orange">b</span>)(<span class="c-blue">a</span> + <span class="c-orange">b</span>)</span></p>
+            </div>
+        </div>
+
+        <div class="mistake-box">
+            <div class="mistake-header" onclick="toggleMistake(this)">
+                ⚠️ Типова помилка! Що піде не так? <span>▼</span>
+            </div>
+            <div class="mistake-content">
+                <p><strong>Класична помилка:</strong> Ігнорування середнього члена.</p>
+                <p>Дуже часто учні пишуть: <span class="math">(a + b)<sup>2</sup> = <span class="c-red">a<sup>2</sup> + b<sup>2</sup></span></span>. Це <strong>КАТАСТРОФІЧНО НЕПРАВИЛЬНО</strong>!</p>
+                <p>Давай перевіримо на реальних числах (нехай a=3, b=2):</p>
+                <p>Ліва частина: <span class="math">(3 + 2)<sup>2</sup> = (5)<sup>2</sup> = <strong>25</strong></span></p>
+                <p>Права (неправильна) частина: <span class="math">3<sup>2</sup> + 2<sup>2</sup> = 9 + 4 = <span class="c-red">13</span></span></p>
+                <p>25 не дорівнює 13! Ти загубила середній член <span class="math">2ab</span> (який дорівнює 2·3·2 = 12). Завжди пам'ятай про нього!</p>
+                <p><em>Примітка:</em> Вираз <span class="math">a<sup>2</sup> + b<sup>2</sup></span> (сума квадратів) взагалі не розкладається на множники дійсними числами.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="sec5">
+        <h2>Розділ 5: Розкладання простих тричленів (a = 1)</h2>
+        <p><span class="badge">Polynomial</span> (Многочлен) — це вираз з кількома доданками. <span class="badge">Trinomial</span> (Тричлен) — це многочлен з трьома доданками, зазвичай вигляду <span class="math">x<sup>2</sup> + <span class="c-orange">b</span>x + <span class="c-blue">c</span></span>.</p>
+        <p><strong>Правило:</strong> Щоб розкласти такий тричлен на дві дужки <span class="math">(x + ?)(x + ?)</span>, нам потрібно знайти два числа, які <strong>в сумі дають <span class="c-orange">b</span></strong>, а <strong>при множенні дають <span class="c-blue">c</span></strong>.</p>
+
+        <div class="step-container">
+            <div class="step active">
+                <strong>Завдання:</strong> <span class="badge">Factor</span> <span class="math">x<sup>2</sup> <span class="c-orange">+ 5</span>x <span class="c-blue">+ 6</span></span>
+            </div>
+            <div class="step">
+                <strong>Крок 1:</strong> Шукаємо два числа. <br>
+                Сума = <span class="c-orange">+5</span> <br>
+                Добуток = <span class="c-blue">+6</span>
+            </div>
+            <div class="step">
+                <strong>Крок 2:</strong> Перебираємо пари чисел, що множаться на 6: (1 і 6), (2 і 3).<br>
+                Перевіряємо суму: 1+6=7 (ні), 2+3=5 (так!).
+            </div>
+            <div class="step">
+                <strong>Крок 3:</strong> Записуємо відповідь у дві дужки:<br>
+                <span class="math c-green">(x + 2)(x + 3)</span>
+            </div>
+            <div class="controls">
+                <button class="btn-next" onclick="showNextStep(this)">Показати наступний крок</button>
+                <button class="btn-all" onclick="showAllSteps(this)">Показати все</button>
+            </div>
+        </div>
+
+        <div class="mistake-box">
+            <div class="mistake-header" onclick="toggleMistake(this)">
+                ⚠️ Типова помилка! Що піде не так? <span>▼</span>
+            </div>
+            <div class="mistake-content">
+                <p><strong>Помилка:</strong> Плутанина зі знаками, коли <span class="c-blue">c</span> або <span class="c-orange">b</span> від'ємне.</p>
+                <p>Розглянемо <span class="math">x<sup>2</sup> <span class="c-orange">- 2</span>x <span class="c-blue">- 8</span></span>.</p>
+                <p>Добуток <span class="c-blue">-8</span> означає, що одне число додатне, а інше від'ємне. Сума <span class="c-orange">-2</span> означає, що <strong>більше</strong> число має бути від'ємним.</p>
+                <p>Неправильно: <span class="math">(x <span class="c-red">- 2</span>)(x <span class="c-red">+ 4</span>)</span> (Сума буде +2, а нам треба -2).</p>
+                <p>Правильно: <span class="math">(x <span class="c-green">+ 2</span>)(x <span class="c-green">- 4</span>)</span>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="sec6">
+        <h2>Розділ 6: Складні тричлени (a ≠ 1) — Метод групування</h2>
+        <p>Коли перед <span class="math">x<sup>2</sup></span> стоїть число (наприклад, <span class="math"><span class="c-blue">2</span>x<sup>2</sup> + <span class="c-orange">7</span>x + <span class="c-blue">6</span></span> або <span class="math"><span class="c-blue">-</span>x<sup>2</sup> + <span class="c-orange">7</span>x + <span class="c-blue">6</span></span> (У тебе спереду -1, а не 1!!!)), просте правило з Розділу 5 не працює. Ми використовуємо метод "розбиття середнього члена" (Decomposition).</p>
+
+        <div class="step-container">
+            <div class="step active">
+                <strong>Завдання:</strong> <span class="badge">Factor</span> <span class="math"><span class="c-blue">2</span>x<sup>2</sup> + <span class="c-orange">7</span>x + <span class="c-blue">6</span></span>
+            </div>
+            <div class="step">
+                <strong>Крок 1:</strong> Помнож перше число (<span class="c-blue">a</span>) на останнє (<span class="c-blue">c</span>).<br>
+                <span class="math"><span class="c-blue">2</span> · <span class="c-blue">6</span> = <span class="c-blue">12</span></span>.
+            </div>
+            <div class="step">
+                <strong>Крок 2:</strong> Знайди два числа, які в сумі дають середнє число (<span class="c-orange">7</span>), а при множенні дають результат з Кроку 1 (<span class="c-blue">12</span>).<br>
+                Перебираємо пари для 12: (1 і 12 ➔ сума 13), (2 і 6 ➔ сума 8), (3 і 4 ➔ сума 7!).<br>
+                Це числа <span class="c-orange">4</span> та <span class="c-orange">3</span>.
+            </div>
+            <div class="step">
+                <strong>Крок 3 (КРИТИЧНИЙ):</strong> Розбий середній член <span class="c-orange">7x</span> на дві частини. <strong>Обов'язково залиш <i>x</i> прикріпленим до обох чисел!</strong> Потім одразу візьми перші два і останні два доданки в дужки:<br>
+                <span class="math">(<span class="c-blue">2</span>x<sup>2</sup> + <span class="c-orange">4x</span>) + (<span class="c-orange">3x</span> + <span class="c-blue">6</span>)</span>
+            </div>
+            <div class="step">
+                <strong>Крок 4:</strong> Винеси спільний множник з кожної дужки окремо.<br>
+                З першої дужки (<span class="math">2x<sup>2</sup> + 4x</span>) виносимо <span class="c-blue">2x</span> ➔ <span class="math"><span class="c-blue">2x</span><span class="c-green">(x + 2)</span></span><br>
+                З другої дужки (<span class="math">3x + 6</span>) виносимо <span class="c-blue">3</span> ➔ <span class="math"><span class="c-blue">+ 3</span><span class="c-green">(x + 2)</span></span><br>
+                Подивись: тепер обидва доданки мають <strong>абсолютно однакову зелену дужку</strong>:<br>
+                <span class="math"><span class="c-blue">2x</span><span class="c-green">(x + 2)</span> <span class="c-blue">+ 3</span><span class="c-green">(x + 2)</span></span>
+            </div>
+            <div class="step">
+                <strong>Крок 5:</strong> Виносимо цю спільну зелену дужку <span class="c-green">(x + 2)</span> за дужки, а все, що залишилося (<span class="c-blue">2x + 3</span>), збираємо у другу дужку!<br>
+                <span class="math"><span class="c-green">(x + 2)</span>(<span class="c-blue">2x + 3</span>)</span>
+            </div>
+            <div class="controls">
+                <button class="btn-next" onclick="showNextStep(this)">Показати наступний крок</button>
+                <button class="btn-all" onclick="showAllSteps(this)">Показати все</button>
+            </div>
+        </div>
+
+        <div class="mistake-box">
+            <div class="mistake-header" onclick="toggleMistake(this)">
+                🚨 ПРІОРИТЕТНА ПОМИЛКА: Пастка "Мінус між парами" <span>▼</span>
+            </div>
+            <div class="mistake-content">
+                <p>Розглянемо <span class="math"><span class="c-blue">2</span>x<sup>2</sup> + x <span class="c-blue">- 6</span></span>.</p>
+                <p><strong>Звідки беруться числа для розбиття?</strong><br>
+                    1. Множимо <span class="math"><span class="c-blue">a · c</span> = <span class="c-blue">2 · (-6)</span> = <span class="c-blue">-12</span></span>.<br>
+                    2. Шукаємо два числа, які при множенні дають <span class="c-blue">-12</span>, а в сумі дають <span class="c-orange">+1</span> (бо перед <i>x</i> стоїть невидима одиниця).<br>
+                    3. Перебираємо пари для -12: (-1 і 12 ➔ сума 11), (-2 і 6 ➔ сума 4), (<strong>-3 і +4</strong> ➔ сума +1!).<br>
+                    Тому ми розбиваємо <span class="math">+1x</span> на <span class="math"><span class="c-orange">+4x - 3x</span></span>.</p>
+
+                <p>Отримуємо: <span class="math">2x<sup>2</sup> + 4x <span class="c-red">-</span> 3x - 6</span>. Зверни увагу на мінус перед 3x!</p>
+
+                <p><strong>Помилка А (Смертельна):</strong> Учні просто ставлять дужки навколо пар, не залишаючи плюса між ними:<br>
+                    <span class="math">(2x<sup>2</sup> + 4x)<span class="c-red">(-3x - 6)</span></span><br>
+                    Це перетворює віднімання на <strong>МНОЖЕННЯ</strong>! Це повністю руйнує вираз.</p>
+
+                <p><strong>Помилка Б:</strong> Залишити мінус зовні, але забути змінити знак всередині другої дужки:<br>
+                    <span class="math">(2x<sup>2</sup> + 4x) <span class="c-red">-</span> (3x <span class="c-red">-</span> 6)</span><br>
+                    Якщо ти розкриєш ці дужки, <span class="math">-(-6)</span> дасть <span class="math">+6</span>, а в оригіналі було <span class="math">-6</span>!</p>
+
+                <p><strong>Як правильно (Крок за кроком):</strong><br>
+                    1. <strong>Завжди став знак <span class="c-green">+</span> між дужками</strong>, а мінус залишай всередині другої дужки біля його числа:<br>
+                    <span class="math">(2x<sup>2</sup> + 4x) <span class="c-green">+</span> (<span class="c-red">-</span>3x - 6)</span><br>
+                    2. Виносимо <span class="c-blue">2x</span> з першої дужки: <span class="math"><span class="c-blue">2x</span><span class="c-green">(x + 2)</span></span><br>
+                    3. З другої дужки (<span class="math">-3x - 6</span>) виносимо від'ємний множник <span class="c-blue">-3</span>, щоб знаки всередині змінилися і дужки стали однаковими: <span class="math"><span class="c-blue">- 3</span><span class="c-green">(x + 2)</span></span><br>
+                    4. Виносимо спільну зелену дужку: <span class="math"><span class="c-blue">2x</span><span class="c-green">(x + 2)</span> <span class="c-blue">- 3</span><span class="c-green">(x + 2)</span> = <span class="c-green">(x + 2)</span>(<span class="c-blue">2x - 3</span>)</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section id="sec7">
+        <h2>Розділ 7: Пам'ятаєш, я казав вивчити лише один метод?</h2>
+        <p>Якщо ти добре навчилася робити <strong>Метод групування (a ≠ 1)</strong> з Розділу 6, тобі взагалі не обов'язково тримати в голові окремий метод для простих тричленів (a = 1)!</p>
+        <p><strong>Чому?</strong> Тому що коли перед <span class="math">x<sup>2</sup></span> немає числа, там стоїть невидима одиниця (<span class="math">a = 1</span>). Коли ти множиш <span class="math">a · c</span>, ти отримуєш <span class="math">1 · c = c</span> — тобто ти робиш абсолютно те саме. Ось приклад крок за кроком:</p>
+
+        <div class="breakdown-box">
+            <div class="breakdown-step">
+                <strong>Початковий вираз:</strong> <span class="math"><span class="c-blue">1</span>x<sup>2</sup> + <span class="c-orange">5</span>x + <span class="c-blue">6</span></span>
+            </div>
+            <div class="breakdown-step">
+                <strong>Крок 1:</strong> Множимо <span class="math"><span class="c-blue">a · c</span> = <span class="c-blue">1 · 6</span> = <span class="c-blue">6</span></span>. Шукаємо два числа, які в сумі дають <span class="c-orange">5</span>, а при множенні <span class="c-blue">6</span> ➔ це <span class="c-orange">2</span> і <span class="c-orange">3</span>.
+            </div>
+            <div class="breakdown-step">
+                <strong>Крок 2:</strong> Розбиваємо <span class="c-orange">5x</span> на <span class="c-orange">2x + 3x</span> і беремо в дужки:<br>
+                <span class="math">(x<sup>2</sup> + <span class="c-orange">2x</span>) + (<span class="c-orange">3x</span> + 6)</span>
+            </div>
+            <div class="breakdown-step">
+                <strong>Крок 3:</strong> Виносимо спільний множник з кожної дужки окремо:<br>
+                <span class="math"><span class="c-blue">x</span><span class="c-green">(x + 2)</span> <span class="c-blue">+ 3</span><span class="c-green">(x + 2)</span></span>
+            </div>
+            <div class="breakdown-step">
+                <strong>Крок 4:</strong> Виносимо спільну зелену дужку:<br>
+                <span class="math"><span class="c-green">(x + 2)</span>(<span class="c-blue">x + 3</span>)</span>
+            </div>
+        </div>
+
+        <p>Тримати в голові <strong>одну універсальну техніку</strong> замість двох різних — це чудовий спосіб не плутатися на контрольній.</p>
+    </section>
+
+    <!-- SECTION 8 -->
+    <section id="sec8">
+        <h2>Розділ 8: Стратегія розкладання (Шпаргалка)</h2>
+        <p>Коли ти бачиш завдання <span class="badge">Factor</span>, завжди дотримуйся цього алгоритму:</p>
+        <ol style="font-size: 1.1em; background: #e9ecef; padding: 20px 40px; border-radius: 8px;">
+            <li><strong>Крок 1:</strong> ЗАВЖДИ спочатку перевіряй наявність <span class="badge">Common Factor</span> (Спільного множника). Винеси його і ніколи не губи!</li>
+            <li><strong>Крок 2:</strong> Порахуй кількість доданків у дужках, що залишилися:
+                <ul>
+                    <li><strong>2 доданки:</strong> Перевір, чи це <span class="badge">Difference of Squares</span> (<span class="math">a<sup>2</sup> - b<sup>2</sup></span>).</li>
+                    <li><strong>3 доданки:</strong>
+                        <br>- Якщо <span class="math">a = 1</span> ➔ Простий тричлен (або наш універсальний Метод групування).
+                        <br>- Якщо <span class="math">a ≠ 1</span> ➔ Складний тричлен (Метод розбиття / Decomposition).
+                    </li>
+                </ul>
+            </li>
+            <li><strong>Крок 3:</strong> Подумки зроби <span class="badge">Expand</span> (розкрий дужки), щоб перевірити свою відповідь. Якщо після розкриття дужок ти отримала <strong>початковий вираз</strong> — ти зробила все правильно!</li>
+        </ol>
+    </section>
+
+    <!-- SECTION 9 -->
+    <section id="sec9">
+        <h2>Розділ 9: Розв'язування рівнянь, що дорівнюють нулю</h2>
+        <p>Завдання <span class="badge">Solve</span> (Розв'язати) означає знайти конкретні значення <i>x</i>. Тут ми використовуємо <strong>Властивість нульового добутку</strong>: "Нуль помножити на будь-що дорівнює нулю".</p>
+        <p>Якщо <span class="math">A · B = 0</span>, то або <span class="math">A = 0</span>, або <span class="math">B = 0</span>. Саме тому ми <strong>ПОВИННІ</strong> спочатку зробити <span class="badge">Factor</span>, щоб перетворити додавання/віднімання на <strong>множення</strong>.</p>
+
+        <div class="step-container">
+            <div class="step active">
+                <strong>Завдання 1:</strong> <span class="badge">Solve</span> <span class="math">x<sup>2</sup> - 5x = 0</span>
+            </div>
+            <div class="step">
+                <strong>Крок 1:</strong> Виносимо спільний множник (Factor):<br>
+                <span class="math">x(x - 5) = 0</span>
+            </div>
+            <div class="step">
+                <strong>Крок 2:</strong> Кожен множник, що містить <i>x</i>, може перетворити весь вираз на нуль. Розділяємо на два маленьких рівняння:<br>
+                <span class="math">x = 0</span> &nbsp; АБО &nbsp; <span class="math">x - 5 = 0</span>
+            </div>
+            <div class="step">
+                <strong>Крок 3:</strong> Розв'язуємо кожне:<br>
+                <span class="math c-green">x = 0</span> &nbsp; АБО &nbsp; <span class="math c-green">x = 5</span><br>
+                (Рівняння має два правильних розв'язки!)
+            </div>
+            <div class="controls">
+                <button class="btn-next" onclick="showNextStep(this)">Показати наступний крок</button>
+                <button class="btn-all" onclick="showAllSteps(this)">Показати все</button>
+            </div>
+        </div>
+
+        <h3>А якщо справа НЕ нуль?</h3>
+        <p><strong>Залізне правило:</strong> Якщо справа від знака <span class="math">=</span> стоїть щось інше (не нуль), спочатку <strong>перенеси все на лівий бік</strong> (змінивши знаки, тобто додавши або віднявши те саме з обох сторін), щоб справа залишився <span class="math">0</span>. Потім зроби <span class="badge">Factor</span> і прирівняй кожен елемент із <i>x</i> (окремий <i>x</i> або дужку з <i>x</i>) до нуля.</p>
+
+        <div class="step-container">
+            <div class="step active">
+                <strong>Завдання 2 (з підступним мінусом):</strong> <span class="badge">Solve</span> <span class="math">2x<sup>2</sup> - 2 = <span class="c-red">-3x</span></span>
+            </div>
+            <div class="step">
+                <strong>Крок 1 (Робимо справа нуль):</strong> Додаємо <span class="math">+3x</span> до обох сторін, щоб прибрати <span class="math">-3x</span> справа:<br>
+                <span class="math"><span class="c-blue">2</span>x<sup>2</sup> + <span class="c-orange">3</span>x <span class="c-blue">- 2</span> = 0</span>
+            </div>
+            <div class="step">
+                <strong>Крок 2 (Шукаємо числа для розбиття):</strong><br>
+                Множимо <span class="math"><span class="c-blue">a · c</span> = <span class="c-blue">2 · (-2)</span> = <span class="c-blue">-4</span></span>.<br>
+                Потрібні два числа, що при множенні дають <span class="c-blue">-4</span>, а в сумі <span class="c-orange">+3</span> ➔ це <span class="c-orange">+4</span> і <span class="c-red">-1</span>.
+            </div>
+            <div class="step">
+                <strong>Крок 3 (Розбиваємо і ставимо + між дужками):</strong><br>
+                <span class="math">(2x<sup>2</sup> + 4x) <span class="c-green">+</span> (<span class="c-red">-1</span>x - 2) = 0</span>
+            </div>
+            <div class="step">
+                <strong>Крок 4 (Підступний мінус!):</strong><br>
+                З першої дужки виносимо <span class="c-blue">2x</span> ➔ <span class="math"><span class="c-blue">2x</span><span class="c-green">(x + 2)</span></span>.<br>
+                З другої дужки (<span class="math">-1x - 2</span>) виносимо <span class="c-red">-1</span>, щоб знаки змінилися на плюси і дужки збіглися ➔ <span class="math"><span class="c-red">- 1</span><span class="c-green">(x + 2)</span></span>.<br>
+                Отримуємо: <span class="math"><span class="c-blue">2x</span><span class="c-green">(x + 2)</span> <span class="c-red">- 1</span><span class="c-green">(x + 2)</span> = 0</span>
+            </div>
+            <div class="step">
+                <strong>Крок 5 (Виносимо спільну дужку):</strong><br>
+                <span class="math"><span class="c-green">(x + 2)</span>(<span class="c-blue">2x - 1</span>) = 0</span>
+            </div>
+            <div class="step">
+                <strong>Крок 6 (Розв'язуємо кожну дужку окремо):</strong><br>
+                <span class="math">x + 2 = 0</span> ➔ <span class="math c-green">x = -2</span><br>
+                <span class="math">2x - 1 = 0</span> ➔ <span class="math">2x = 1</span> ➔ <span class="math c-green">x = 0.5</span> (або <span class="math c-green">1/2</span>)
+            </div>
+            <div class="controls">
+                <button class="btn-next" onclick="showNextStep(this)">Показати наступний крок</button>
+                <button class="btn-all" onclick="showAllSteps(this)">Показати все</button>
+            </div>
+        </div>
+
+        <h3>Критичне правило: Що робити зі спільним множником у рівнянні</h3>
+        <ul>
+            <li><strong>Числовий множник (без <i>x</i>):</strong> Розглянемо <span class="math"><span class="c-blue">2</span>(x - 3)(x + 1) = 0</span>. Ти <strong>можеш</strong> позбутися двійки, поділивши <strong>обидві сторони рівняння</strong> на <span class="c-blue">2</span>:<br>
+                <span class="math"><span class="c-blue">2</span>(x - 3)(x + 1) ÷ <span class="c-blue">2</span> = 0 ÷ <span class="c-blue">2</span></span><br>
+                Оскільки <span class="math">0 ÷ 2 = 0</span>, отримуємо <span class="math">(x - 3)(x + 1) = 0</span>, звідки <span class="math c-green">x = 3</span> або <span class="math c-green">x = -1</span>.<br>
+                <em>Важливо:</em> Це працює так просто <strong>лише тому, що справа нуль</strong>! Якби справа було інше число (наприклад, 6), його теж довелося б ділити на 2. А якщо це просто вираз без знака <span class="math">=</span>, викидати двійку взагалі заборонено.
+            </li>
+            <li><strong>Змінний множник (з <i>x</i>):</strong> <span class="math"><span class="c-blue">x</span>(x - 5) = 0</span>. Якщо ти поділиш обидві частини на <i>x</i> і викинеш його, ти втратиш правильний розв'язок <span class="math">x = 0</span>. Ніколи не діли рівняння на змінну!</li>
+        </ul>
+
+        <div class="mistake-box">
+            <div class="mistake-header" onclick="toggleMistake(this)">
+                ⚠️ Типова помилка! Що піде не так? <span>▼</span>
+            </div>
+            <div class="mistake-content">
+                <p><strong>Помилка:</strong> Спроба розв'язати рівняння, яке НЕ дорівнює нулю.</p>
+                <p>Завдання: <span class="math">x<sup>2</sup> - 5x = 6</span></p>
+                <p>Неправильний підхід: Учень виносить <i>x</i> зліва: <span class="math">x(x - 5) = 6</span>. Потім каже: "Ага, значить <span class="math">x = 6</span> або <span class="math">x - 5 = 6</span>".</p>
+                <p><strong>Чому це не працює?</strong> Тому що два числа, які при множенні дають 6, не обов'язково є шістками! Це можуть бути 2 і 3, або 1 і 6, або 12 і 0.5. Властивість працює <strong>ТІЛЬКИ ДЛЯ НУЛЯ</strong>.</p>
+                <p><strong>Правильний підхід:</strong> Спочатку перенеси 6 на лівий бік (зміни знак), щоб справа утворився нуль:<br>
+                    <span class="math">x<sup>2</sup> - 5x <span class="c-red">- 6</span> = 0</span><br>
+                    Потім розклади на множники: <span class="math">(x - 6)(x + 1) = 0</span><br>
+                    Відповідь: <span class="math c-green">x = 6</span> або <span class="math c-green">x = -1</span>.</p>
+            </div>
+        </div>
+    </section>
+    <!-- SECTION 10 -->
+    <section id="sec10">
+        <h2>Розділ 10: Текстові задачі (<span class="badge">Word Problems</span>)</h2>
+        <p>Текстові задачі здаються складними лише тому, що рівняння заховане у словах. Якщо діяти за чітким планом, вони перетворюються на звичайні приклади з попередніх розділів.</p>
+
+        <h3>Стратегія розв'язування (5 кроків)</h3>
+        <ol style="font-size: 1.05em; background: #e9ecef; padding: 20px 40px; border-radius: 8px;">
+            <li><strong>Визнач невідоме (<span class="math">x</span>):</strong> Прочитай задачу і знайди, що саме потрібно знайти. Познач це через <span class="math">x</span>. Якщо є інша величина (наприклад, інше число або друга сторона), вирази її через <span class="math">x</span> (наприклад, <span class="math">x + 3</span>).</li>
+            <li><strong>Склади рівняння:</strong> Використай умову задачі, щоб записати рівняння з <span class="math">x</span>. <em>Порада:</em> якщо задача про фігуру — <strong>завжди роби малюнок і підписуй сторони</strong>, так набагато легше побачити зв'язок.</li>
+            <li><strong>Розв'яжи рівняння (На цьому етапі вже нічого нового, то саме що й розділ 9) (<span class="badge">Solve</span>):</strong> Перенеси все з правої сторони на ліву, щоб справа залишився <span class="math">0</span>, потім зроби <span class="badge">Factor</span> (розклади на множники / згрупуй) і знайди значення <span class="math">x</span>, при яких рівняння дорівнює <span class="math">0</span>.<br>
+                <em>Чому це легально?</em> Тому що коли ти переносиш щось із правої сторони на ліву, ти робиш <strong>ту саму дію з обома сторонами</strong> — рівність зберігається для того самого значення <span class="math">x</span> як у прикладі з грошима.
+            </li>
+            <li><strong>Перевір здоровий глузд (Контекст!):</strong> Якщо ти шукаєш довжину, ширину, вагу, час або кількість предметів — <strong>від'ємне число не має сенсу</strong>! Просто запиши: <em>"не підходить за умовою задачі"</em> і відкинь його.</li>
+            <li><strong>Знайди решту невідомих:</strong> Не зупиняйся одразу після того, як знайшла <span class="math">x</span>! Подивися на питання задачі: чи потрібно ще знайти друге число, іншу сторону тощо.</li>
+        </ol>
+
+        <h3>Приклад 1: Задача на числа</h3>
+        <div class="step-container">
+            <div class="step active">
+                <strong>Умова:</strong> Добуток двох чисел дорівнює <span class="c-blue">24</span>. Одне число на <span class="c-orange">2</span> більше за інше. Знайди ці числа.
+            </div>
+            <div class="step">
+                <strong>Крок 1 (Позначаємо <span class="math">x</span>):</strong><br>
+                Нехай менше число = <span class="math">x</span>.<br>
+                Тоді більше число = <span class="math">x + 2</span>.
+            </div>
+            <div class="step">
+                <strong>Крок 2 (Складаємо рівняння):</strong><br>
+                Їхній добуток (множення) дорівнює 24:<br>
+                <span class="math">x(x + 2) = 24</span>
+            </div>
+            <div class="step">
+                <strong>Крок 3 (Розкриваємо дужки і робимо справа 0):</strong><br>
+                Робимо <span class="badge">Expand</span> зліва: <span class="math">x<sup>2</sup> + 2x = 24</span><br>
+                Віднімаємо <span class="math">24</span> від <strong>обох сторін</strong> (легально зберігаємо рівність):<br>
+                <span class="math">x<sup>2</sup> + <span class="c-orange">2</span>x <span class="c-blue">- 24</span> = 0</span>
+            </div>
+            <div class="step">
+                <strong>Крок 4 (<span class="badge">Factor</span> і <span class="badge">Solve</span>):</strong><br>
+                Шукаємо два числа: добуток <span class="c-blue">-24</span>, сума <span class="c-orange">+2</span> ➔ це <span class="c-orange">+6</span> і <span class="c-red">-4</span>.<br>
+                <span class="math">(x + 6)(x - 4) = 0</span><br>
+                <span class="math">x + 6 = 0</span> ➔ <span class="math c-green">x = -6</span> &nbsp; АБО &nbsp; <span class="math">x - 4 = 0</span> ➔ <span class="math c-green">x = 4</span>
+            </div>
+            <div class="step">
+                <strong>Крок 5 (Перевірка контексту та пошук другого числа):</strong><br>
+                Тут ідеться просто про числа, тому від'ємне число <strong>має сенс</strong>! Маємо два варіанти відповіді:<br>
+                • Якщо перше число <span class="math">x = 4</span>, то друге: <span class="math">4 + 2 = 6</span>. <em>(Перевірка: 4 · 6 = 24)</em><br>
+                • Якщо перше число <span class="math">x = -6</span>, то друге: <span class="math">-6 + 2 = -4</span>. <em>(Перевірка: (-6) · (-4) = 24)</em><br>
+                <strong>Відповідь:</strong> <span class="c-green">4 і 6</span> або <span class="c-green">-6 і -4</span>.
+            </div>
+            <div class="controls">
+                <button class="btn-next" onclick="showNextStep(this)">Показати наступний крок</button>
+                <button class="btn-all" onclick="showAllSteps(this)">Показати все</button>
+            </div>
+        </div>
+
+        <h3>Приклад 2: Геометрична задача (з малюнком)</h3>
+        <div class="step-container">
+            <div class="step active">
+                <strong>Умова:</strong> Площа прямокутного саду дорівнює <span class="c-blue">40 м²</span>. Його довжина на <span class="c-orange">3 м</span> більша за ширину. Знайди ширину та довжину саду.
+            </div>
+            <div class="step">
+                <strong>Крок 1 (Робимо малюнок і позначаємо <span class="math">x</span>):</strong><br>
+                Малюнок одразу показує, що на що множити. Нехай ширина = <span class="math">x</span>, тоді довжина = <span class="math">x + 3</span>.
+                <div class="diagram-box">
+                    <svg width="340" height="170" viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Rectangle -->
+                        <rect x="75" y="42" width="210" height="95" fill="#e7f1ff" stroke="#0d6efd" stroke-width="3" rx="4" />
+                        <!-- Top Label (Length) -->
+                        <text x="180" y="28" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="bold" fill="#fd7e14">Довжина = x + 3</text>
+                        <!-- Left Label (Width) -->
+                        <text x="65" y="95" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="16" font-weight="bold" fill="#0d6efd">Ширина = x</text>
+                        <!-- Inside Label (Area) -->
+                        <text x="180" y="96" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="#198754">Площа = 40 м²</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="step">
+                <strong>Крок 2 (Складаємо рівняння):</strong><br>
+                Площа прямокутника = Ширина · Довжина:<br>
+                <span class="math">x(x + 3) = 40</span>
+            </div>
+            <div class="step">
+                <strong>Крок 3 (Розкриваємо дужки і робимо справа 0):</strong><br>
+                <span class="math">x<sup>2</sup> + 3x = 40</span><br>
+                переносимо <span class="math">40</span> на лівий бік, щоб справа був нуль (відніми 40 від обох частин):<br>
+                <span class="math">x<sup>2</sup> + <span class="c-orange">3</span>x <span class="c-blue">- 40</span> = 0</span>
+            </div>
+            <div class="step">
+                <strong>Крок 4 (<span class="badge">Factor</span> і <span class="badge">Solve</span>):</strong><br>
+                Шукаємо два числа: добуток <span class="c-blue">-40</span>, сума <span class="c-orange">+3</span> ➔ це <span class="c-orange">+8</span> і <span class="c-red">-5</span>.<br>
+                <span class="math">(x + 8)(x - 5) = 0</span><br>
+                <span class="math">x + 8 = 0</span> ➔ <span class="math c-red">x = -8</span> &nbsp; АБО &nbsp; <span class="math">x - 5 = 0</span> ➔ <span class="math c-green">x = 5</span>
+            </div>
+            <div class="step">
+                <strong>Крок 5 (Перевірка контексту та пошук довжини):</strong><br>
+                • <span class="math c-red">x = -8</span> — <strong>не має сенсу в контексті задачі</strong>, бо ширина саду не може бути від'ємною! Відкидаємо цей варіант.<br>
+                • Залишається ширина: <span class="math c-green">x = 5 м</span>.<br>
+                • Знаходимо другу сторону (довжину): <span class="math">x + 3 = 5 + 3 = <span class="c-green">8 м</span></span>.<br>
+                <em>Перевірка:</em> <span class="math">5 м · 8 м = 40 м²</span> — усе сходиться!<br>
+                <strong>Відповідь:</strong> Ширина саду — <span class="c-green">5 м</span>, довжина — <span class="c-green">8 м</span>.
+            </div>
+            <div class="controls">
+                <button class="btn-next" onclick="showNextStep(this)">Показати наступний крок</button>
+                <button class="btn-all" onclick="showAllSteps(this)">Показати все</button>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    // Logic for Step-by-Step Examples
+    function showNextStep(btn) {
+        const container = btn.closest('.step-container');
+        const steps = container.querySelectorAll('.step');
+        let foundHidden = false;
+
+        for (let i = 0; i < steps.length; i++) {
+            if (steps[i].style.display === 'none' || getComputedStyle(steps[i]).display === 'none') {
+                steps[i].style.display = 'block';
+                steps[i].classList.add('active');
+                foundHidden = true;
+
+                // If this was the last step, hide the "Next" button
+                if (i === steps.length - 1) {
+                    btn.style.display = 'none';
+                }
+                break;
+            }
+        }
+    }
+
+    function showAllSteps(btn) {
+        const container = btn.closest('.step-container');
+        const steps = container.querySelectorAll('.step');
+        steps.forEach(step => {
+            step.style.display = 'block';
+            step.classList.add('active');
+        });
+        container.querySelector('.btn-next').style.display = 'none';
+        btn.style.display = 'none';
+    }
+
+    // Logic for Mistake Boxes
+    function toggleMistake(header) {
+        const content = header.nextElementSibling;
+        if (content.style.display === 'block') {
+            content.style.display = 'none';
+            content.classList.remove('active');
+        } else {
+            content.style.display = 'block';
+            content.classList.add('active');
+        }
+    }
+
+    // Logic for Formula Toggle Widget
+    function setFormulaMode(mode) {
+        const viewExpand = document.getElementById('view-expand');
+        const viewFactor = document.getElementById('view-factor');
+        const btnExpand = document.getElementById('btn-expand');
+        const btnFactor = document.getElementById('btn-factor');
+
+        if (mode === 'expand') {
+            viewExpand.style.display = 'block';
+            viewExpand.classList.add('active');
+            viewFactor.style.display = 'none';
+            viewFactor.classList.remove('active');
+
+            btnExpand.style.background = '#0b5ed7';
+            btnFactor.style.background = '#6c757d';
+        } else {
+            viewFactor.style.display = 'block';
+            viewFactor.classList.add('active');
+            viewExpand.style.display = 'none';
+            viewExpand.classList.remove('active');
+
+            btnFactor.style.background = '#0b5ed7';
+            btnExpand.style.background = '#6c757d';
+        }
+    }
+</script>
+
+</body>
